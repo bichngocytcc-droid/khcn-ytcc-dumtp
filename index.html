@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Lý Hoạt Động Khoa Học - Công Nghệ</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h1>Quản Lý Hoạt Động KHCN - Khoa Y tế công cộng - Trường Đại học Kỹ thuật Y-Dược Đà Nẵng</h1>
+            </div>
+            <nav class="nav">
+                <a href="#" class="nav-link active" data-section="dashboard">
+                    <i class="fas fa-home"></i> Trang chủ
+                </a>
+                <a href="#" class="nav-link" data-section="projects">
+                    <i class="fas fa-project-diagram"></i> Đề tài
+                </a>
+                <a href="#" class="nav-link" data-section="articles">
+                    <i class="fas fa-newspaper"></i> Bài báo
+                </a>
+                <a href="#" class="nav-link" data-section="books">
+                    <i class="fas fa-book"></i> Sách
+                </a>
+                <a href="#" class="nav-link" data-section="conferences">
+                    <i class="fas fa-users"></i> Hội nghị/Hội thảo
+                </a>
+<a href="#" class="menu-item" data-section="seminars">
+    <i class="fas fa-chalkboard-teacher"></i>
+    <span>Seminar</span>
+</a>
+                <a href="#" class="nav-link" data-section="student-research">
+                    <i class="fas fa-user-graduate"></i> NCKH Sinh viên
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section active">
+                <h2 class="section-title">
+                    <i class="fas fa-chart-line"></i> Tổng quan
+                </h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon project">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="total-projects">0</h3>
+                            <p>Đề tài</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon article">
+                            <i class="fas fa-newspaper"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="total-articles">0</h3>
+                            <p>Bài báo</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon book">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="total-books">0</h3>
+                            <p>Sách</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon conference">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="total-conferences">0</h3>
+                            <p>Hội nghị/Hội thảo</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon student">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="total-student-research">0</h3>
+                            <p>NCKH Sinh viên</p>
+                        </div>
+                    </div>
+                </div>
+<!-- Google Sheets Status -->
+<div class="sheets-status" style="background: linear-gradient(135deg, #10b981, #059669); padding: 1.5rem; border-radius: 12px; box-shadow: var(--shadow); margin-bottom: 2rem; color: white;">
+    <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+        <div style="display: flex; align-items: center; gap: 1rem;">
+            <i class="fas fa-cloud" style="font-size: 2rem;"></i>
+            <div>
+                <h3 style="margin: 0; color: white;">
+                    <i class="fas fa-table"></i> Google Sheets
+                </h3>
+                <p id="connection-status" style="margin: 0.25rem 0 0 0; opacity: 0.9; font-size: 0.9rem;">
+                    <i class="fas fa-sync fa-spin"></i> Đang kiểm tra...
+                </p>
+            </div>
+        </div>
+        <button class="btn" onclick="manualSync()" style="background: white; color: #059669; border: none;">
+            <i class="fas fa-sync-alt"></i> Đồng bộ ngay
+        </button>
+    </div>
+    
+    <div style="background: rgba(0,0,0,0.2); padding: 1rem; border-radius: 8px; margin-top: 1rem;">
+        <p style="margin: 0; font-size: 0.9rem;">
+            <i class="fas fa-info-circle"></i> <strong>Tự động đồng bộ:</strong>
+        </p>
+        <ul style="margin: 0.5rem 0 0 1.5rem; font-size: 0.85rem; line-height: 1.8;">
+            <li>Dữ liệu tự động lưu lên Google Sheets mỗi khi thêm/sửa/xóa</li>
+            <li>Nhiều người có thể cùng xem và chỉnh sửa</li>
+            <li>Xem dữ liệu trực tiếp trên Google Sheets</li>
+            <li>Không bao giờ mất dữ liệu</li>
+        </ul>
+    </div>
+</div>
+
+<!-- Backup Section -->
+<div class="backup-section" style="background: linear-gradient(135deg, #f59e0b, #d97706); padding: 1.5rem; border-radius: 12px; box-shadow: var(--shadow); margin-bottom: 2rem; color: white;">
+    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+        <i class="fas fa-shield-alt" style="font-size: 2rem;"></i>
+        <div>
+            <h3 style="margin: 0; color: white;">
+                <i class="fas fa-database"></i> Sao lưu dự phòng
+            </h3>
+            <p style="margin: 0.25rem 0 0 0; opacity: 0.9; font-size: 0.9rem;">
+                Xuất dữ liệu ra file JSON để bảo vệ thêm
+            </p>
+        </div>
+    </div>
+    
+    <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem;">
+        <button class="btn" onclick="exportData()" style="background: white; color: #d97706; border: none;">
+            <i class="fas fa-download"></i> Xuất file backup
+        </button>
+        <button class="btn" onclick="importData()" style="background: rgba(255,255,255,0.2); color: white; border: 2px solid white;">
+            <i class="fas fa-upload"></i> Nhập từ file
+        </button>
+    </div>
+    
+    <div style="background: rgba(0,0,0,0.2); padding: 1rem; border-radius: 8px;">
+        <p style="margin: 0; font-size: 0.9rem;">
+            <i class="fas fa-info-circle"></i> <strong>Backup bổ sung:</strong>
+        </p>
+        <ul style="margin: 0.5rem 0 0 1.5rem; font-size: 0.85rem; line-height: 1.8;">
+            <li>Dù đã có Google Sheets, nên backup file JSON định kỳ</li>
+            <li>Lưu file vào USB, Google Drive hoặc OneDrive</li>
+            <li>Backup ít nhất 1 tháng/lần</li>
+        </ul>
+    </div>
+</div>
+
+                <div class="recent-activities">
+                    <h3><i class="fas fa-clock"></i> Hoạt động gần đây</h3>
+                    <div id="recent-list" class="activity-list">
+                        <p class="no-data">Chưa có hoạt động nào</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projects Section -->
+            <section id="projects" class="section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-project-diagram"></i> Quản lý Đề tài
+                    </h2>
+                    <button class="btn btn-primary" onclick="openModal('project')">
+                        <i class="fas fa-plus"></i> Thêm đề tài
+                    </button>
+                </div>
+                <div class="search-bar">
+                    <input type="text" placeholder="Tìm kiếm đề tài..." id="search-projects">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div id="projects-list" class="data-list"></div>
+            </section>
+
+            <!-- Articles Section -->
+            <section id="articles" class="section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-newspaper"></i> Quản lý Bài báo
+                    </h2>
+                    <button class="btn btn-primary" onclick="openModal('article')">
+                        <i class="fas fa-plus"></i> Thêm bài báo
+                    </button>
+                </div>
+                <div class="search-bar">
+                    <input type="text" placeholder="Tìm kiếm bài báo..." id="search-articles">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div id="articles-list" class="data-list"></div>
+            </section>
+
+            <!-- Books Section -->
+            <section id="books" class="section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-book"></i> Quản lý Sách
+                    </h2>
+                    <button class="btn btn-primary" onclick="openModal('book')">
+                        <i class="fas fa-plus"></i> Thêm sách
+                    </button>
+                </div>
+                <div class="search-bar">
+                    <input type="text" placeholder="Tìm kiếm sách..." id="search-books">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div id="books-list" class="data-list"></div>
+            </section>
+
+            <!-- Conferences Section -->
+            <section id="conferences" class="section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-users"></i> Quản lý Hội nghị/Hội thảo
+                    </h2>
+                    <button class="btn btn-primary" onclick="openModal('conference')">
+                        <i class="fas fa-plus"></i> Thêm hội nghị
+                    </button>
+                </div>
+                <div class="search-bar">
+                    <input type="text" placeholder="Tìm kiếm hội nghị..." id="search-conferences">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div id="conferences-list" class="data-list"></div>
+            </section>
+<!-- ==================== SEMINAR SECTION ==================== -->
+<section id="seminars-section" class="content-section" style="display: none;">
+    <div class="section-header">
+        <div>
+            <h2><i class="fas fa-chalkboard-teacher"></i> Quản lý Seminar</h2>
+            <p class="text-muted">Quản lý các buổi seminar, hội thảo khoa học</p>
+        </div>
+        <button class="btn btn-primary" onclick="showAddSeminarModal()">
+            <i class="fas fa-plus"></i> Thêm Seminar
+        </button>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters-container">
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="seminar-search" placeholder="Tìm kiếm seminar..." 
+                   onkeyup="filterSeminars()">
+        </div>
+        
+        <select id="seminar-type-filter" class="filter-select" onchange="filterSeminars()">
+            <option value="">Tất cả loại</option>
+            <option value="Nội bộ">Nội bộ</option>
+            <option value="Công khai">Công khai</option>
+            <option value="Quốc tế">Quốc tế</option>
+        </select>
+        
+        <select id="seminar-year-filter" class="filter-select" onchange="filterSeminars()">
+            <option value="">Tất cả năm</option>
+        </select>
+    </div>
+
+    <!-- Seminars List -->
+    <div id="seminars-list" class="items-grid"></div>
+</section>
+
+<!-- ==================== ADD/EDIT SEMINAR MODAL ==================== -->
+<div id="seminar-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="seminar-modal-title">Thêm Seminar</h3>
+            <button class="close-btn" onclick="closeSeminarModal()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <form id="seminar-form" onsubmit="saveSeminar(event)">
+            <input type="hidden" id="seminar-id">
+            
+            <div class="form-grid">
+                <!-- Tiêu đề -->
+                <div class="form-group full-width">
+                    <label for="seminar-title">
+                        Tiêu đề <span class="required">*</span>
+                    </label>
+                    <input type="text" id="seminar-title" required 
+                           placeholder="Nhập tiêu đề seminar">
+                </div>
+
+                <!-- Diễn giả -->
+                <div class="form-group">
+                    <label for="seminar-speaker">
+                        Diễn giả <span class="required">*</span>
+                    </label>
+                    <input type="text" id="seminar-speaker" required 
+                           placeholder="Tên diễn giả">
+                </div>
+
+                <!-- Đơn vị -->
+                <div class="form-group">
+                    <label for="seminar-organization">Đơn vị</label>
+                    <input type="text" id="seminar-organization" 
+                           placeholder="Đơn vị công tác">
+                </div>
+
+                <!-- Ngày tổ chức -->
+                <div class="form-group">
+                    <label for="seminar-date">
+                        Ngày tổ chức <span class="required">*</span>
+                    </label>
+                    <input type="date" id="seminar-date" required>
+                </div>
+
+                <!-- Thời gian -->
+                <div class="form-group">
+                    <label for="seminar-time">Thời gian</label>
+                    <input type="time" id="seminar-time" 
+                           placeholder="VD: 14:00">
+                </div>
+
+                <!-- Địa điểm -->
+                <div class="form-group">
+                    <label for="seminar-location">
+                        Địa điểm <span class="required">*</span>
+                    </label>
+                    <input type="text" id="seminar-location" required 
+                           placeholder="VD: Phòng hội thảo A">
+                </div>
+
+                <!-- Loại seminar -->
+                <div class="form-group">
+                    <label for="seminar-type">
+                        Loại <span class="required">*</span>
+                    </label>
+                    <select id="seminar-type" required>
+                        <option value="">-- Chọn loại --</option>
+                        <option value="Nội bộ">Nội bộ</option>
+                        <option value="Công khai">Công khai</option>
+                        <option value="Quốc tế">Quốc tế</option>
+                    </select>
+                </div>
+
+                <!-- Số lượng tham dự -->
+                <div class="form-group">
+                    <label for="seminar-attendees">Số người tham dự</label>
+                    <input type="number" id="seminar-attendees" min="0" 
+                           placeholder="VD: 50">
+                </div>
+
+                <!-- Chủ đề -->
+                <div class="form-group">
+                    <label for="seminar-topic">Chủ đề</label>
+                    <input type="text" id="seminar-topic" 
+                           placeholder="VD: AI, Machine Learning">
+                </div>
+
+                <!-- Tóm tắt -->
+                <div class="form-group full-width">
+                    <label for="seminar-abstract">Tóm tắt</label>
+                    <textarea id="seminar-abstract" rows="4" 
+                              placeholder="Tóm tắt nội dung seminar"></textarea>
+                </div>
+
+                <!-- File đính kèm -->
+                <div class="form-group full-width">
+                    <label for="seminar-files">File đính kèm</label>
+                    <input type="text" id="seminar-files" 
+                           placeholder="Link file (slides, tài liệu...)">
+                    <small class="form-hint">Có thể nhập nhiều link, cách nhau bởi dấu phẩy</small>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closeSeminarModal()">
+                    <i class="fas fa-times"></i> Hủy
+                </button>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Lưu
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+            <!-- Student Research Section -->
+            <section id="student-research" class="section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-user-graduate"></i> NCKH Sinh viên
+                    </h2>
+                    <button class="btn btn-primary" onclick="openModal('student-research')">
+                        <i class="fas fa-plus"></i> Thêm NCKH
+                    </button>
+                </div>
+                <div class="search-bar">
+                    <input type="text" placeholder="Tìm kiếm NCKH sinh viên..." id="search-student-research">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div id="student-research-list" class="data-list"></div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Thêm mới</h2>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <form id="data-form">
+                <div id="form-fields"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Hủy</button>
+                    <button type="submit" class="btn btn-primary">Lưu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Hệ thống Quản lý Hoạt động Khoa học - Công nghệ. All rights reserved.</p>
+        </div>
+    </footer>
+<script src="js/google-sheets.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
